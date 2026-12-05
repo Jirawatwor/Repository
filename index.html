@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffe6ee" />
+  <title>LOVE TRAP ❤️</title>
+  <!-- Google Fonts: อ่านง่าย + ลายมือน่ารัก -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,600;0,700;1,500&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- พื้นหลังหัวใจลอยเบาๆ -->
+  <div id="floating-bg" class="floating-bg" aria-hidden="true"></div>
+
+  <!-- แถบควบคุมด้านบน (Progress + ปุ่มเสียง) -->
+  <header class="top-bar">
+    <div class="stage-indicator" id="stage-indicator">
+      <span class="dot active" data-step="1"></span>
+      <span class="dot" data-step="2"></span>
+      <span class="dot" data-step="3"></span>
+      <span class="dot" data-step="4"></span>
+      <span class="dot" data-step="5"></span>
+      <span class="dot secret-dot" data-step="6">🎁</span>
+    </div>
+    <button id="music-toggle" class="icon-btn" aria-label="เปิดหรือปิดเสียงเพลง" title="เปิด/ปิดเสียง">
+      🔇
+    </button>
+  </header>
+
+  <main class="app-container">
+    <!-- ==================== หน้าเริ่มต้น (Intro) ==================== -->
+    <section id="screen-intro" class="screen active">
+      <div class="card intro-card">
+        <div class="badge-pill">💌 Special Mission For You</div>
+        <h1 class="main-title">LOVE TRAP</h1>
+        <p class="subtitle">ภารกิจลับ 5 ด่านพิสูจน์หัวใจ<br>ถ้าผ่านครบทั้งหมด... มีเซอร์ไพรส์รออยู่ ✨</p>
+        <div class="intro-heart-pulse">💖</div>
+        <button id="btn-start-game" class="btn btn-primary btn-lg">
+          เริ่มภารกิจเลย! 💕
+        </button>
+        <p id="resume-hint" class="hint-text hidden">พบข้อมูลที่เล่นค้างไว้ กดเพื่อเล่นต่อได้เลย</p>
+      </div>
+    </section>
+
+    <!-- ==================== ด่านที่ 1: Polaroid Memory ==================== -->
+    <section id="screen-stage-1" class="screen">
+      <div class="stage-header">
+        <span class="stage-tag">ด่านที่ 1 / 5</span>
+        <h2 class="stage-title">วันนี้คิดถึงเค้าไหม? 🥺</h2>
+      </div>
+
+      <div class="polaroid-stack" id="stage1-polaroids">
+        <div class="polaroid p-left">
+          <div class="polaroid-img-wrap">
+            <img id="img-s1-1" src="" alt="ความทรงจำของเรา 1" />
+          </div>
+          <p class="polaroid-caption" id="cap-s1-1">Our Moment #1 💕</p>
+        </div>
+        <div class="polaroid p-right">
+          <div class="polaroid-img-wrap">
+            <img id="img-s1-2" src="" alt="ความทรงจำของเรา 2" />
+          </div>
+          <p class="polaroid-caption" id="cap-s1-2">Always With You ✨</p>
+        </div>
+      </div>
+
+      <p id="s1-feedback" class="feedback-msg">ลองตอบตามความจริงในใจดูสิ...</p>
+
+      <div class="btn-group-row" id="s1-actions">
+        <button id="btn-s1-yes" class="btn btn-primary">คิดถึงที่สุด 💖</button>
+        <button id="btn-s1-no" class="btn btn-secondary">ไม่ 😜</button>
+      </div>
+
+      <button id="btn-s1-next" class="btn btn-success btn-lg hidden">
+        ไปด่านที่ 2 กันเลย ➡️
+      </button>
+    </section>
+
+    <!-- ==================== ด่านที่ 2: Love Meter ==================== -->
+    <section id="screen-stage-2" class="screen">
+      <div class="stage-header">
+        <span class="stage-tag">ด่านที่ 2 / 5</span>
+        <h2 class="stage-title">รักเค้ากี่เปอร์เซ็นต์? 💗</h2>
+      </div>
+
+      <div class="couple-names-banner">
+        <span id="name-p1" class="couple-name">JAMES</span>
+        <span class="heart-connector">❤️</span>
+        <span id="name-p2" class="couple-name">MARY</span>
+      </div>
+
+      <div class="heart-meter-wrapper">
+        <svg class="heart-svg" viewBox="0 0 200 185" aria-label="มาตรวัดความรัก">
+          <defs>
+            <clipPath id="heart-clip">
+              <path d="M100,175 C100,175 15,120 15,60 C15,30 38,10 65,10 C82,10 95,20 100,32 C105,20 118,10 135,10 C162,10 185,30 185,60 C185,120 100,175 100,175 Z" />
+            </clipPath>
+            <linearGradient id="love-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#ff4d79" />
+              <stop offset="100%" stop-color="#ff8fa3" />
+            </linearGradient>
+          </defs>
+          <!-- พื้นหลังหัวใจ -->
+          <path d="M100,175 C100,175 15,120 15,60 C15,30 38,10 65,10 C82,10 95,20 100,32 C105,20 118,10 135,10 C162,10 185,30 185,60 C185,120 100,175 100,175 Z" fill="#ffe0e9" stroke="#ff7597" stroke-width="4" />
+          <!-- น้ำความรักที่เติมจากล่างขึ้นบน -->
+          <g clip-path="url(#heart-clip)">
+            <rect id="heart-fill-rect" x="0" y="185" width="200" height="185" fill="url(#love-grad)" />
+          </g>
+        </svg>
+        <div class="meter-percent-text" id="meter-percent">0%</div>
+      </div>
+
+      <p id="s2-feedback" class="feedback-msg">กำลังสแกนระดับความรักในหัวใจ...</p>
+
+      <button id="btn-s2-next" class="btn btn-success btn-lg hidden">
+        ปลดล็อกด่านที่ 3 ➡️
+      </button>
+    </section>
+
+    <!-- ==================== ด่านที่ 3: Secret Letter ==================== -->
+    <section id="screen-stage-3" class="screen">
+      <div class="stage-header">
+        <span class="stage-tag">ด่านที่ 3 / 5</span>
+        <h2 class="stage-title">เปิดจดหมายลับ 💌</h2>
+      </div>
+
+      <div class="vintage-photo-backdrop">
+        <img id="img-s3" src="" alt="ภาพถ่ายความทรงจำ" />
+      </div>
+
+      <div class="envelope-stage">
+        <div class="envelope-wrapper" id="envelope-wrapper">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <div class="letter-paper" id="letter-paper">
+            <p class="letter-greeting" id="letter-greeting">ถึงคนพิเศษของเค้า...</p>
+            <p class="letter-body" id="letter-body"></p>
+            <p class="letter-sign" id="letter-sign">รักเสมอ ❤️</p>
+          </div>
+          <div class="wax-seal" id="wax-seal">❤️</div>
+        </div>
+      </div>
+
+      <button id="btn-open-letter" class="btn btn-primary btn-lg">
+        แตะเพื่อเปิดซองจดหมาย ✉️
+      </button>
+
+      <button id="btn-s3-next" class="btn btn-success btn-lg hidden">
+        อ่านจบแล้ว ไปด่านที่ 4 ➡️
+      </button>
+    </section>
+
+    <!-- ==================== ด่านที่ 4: Heart Catcher ==================== -->
+    <section id="screen-stage-4" class="screen">
+      <div class="stage-header">
+        <span class="stage-tag">ด่านที่ 4 / 5</span>
+        <h2 class="stage-title">จับหัวใจเค้าให้ได้! 💘</h2>
+        <div class="score-pill">สะสมหัวใจ: <span id="catch-score">0</span> / 10 ดวง</div>
+      </div>
+
+      <div class="catcher-arena" id="catcher-arena">
+        <div class="arena-bg-photo">
+          <img id="img-s4" src="" alt="ภาพคู่ของเรา" />
+          <div class="arena-overlay" id="arena-overlay">
+            <p>แตะหัวใจที่ลอยลงมาให้ครบ 10 ดวง!</p>
+          </div>
+        </div>
+        <!-- หัวใจที่ร่วงลงมาจะถูกสร้างด้วย JS ตรงนี้ -->
+      </div>
+
+      <div id="s4-reward-box" class="reward-box hidden">
+        <p class="feedback-msg success-text">เก่งมากกก รับรางวัลเป็นรูปเราไปเลย ❤️</p>
+        <div class="btn-group-row">
+          <button id="btn-download-s4" class="btn btn-secondary">💾 บันทึกรูปที่ระลึก</button>
+          <button id="btn-s4-next" class="btn btn-success">ไปด่านสุดท้าย ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ด่านที่ 5: Final Hug ==================== -->
+    <section id="screen-stage-5" class="screen">
+      <div class="stage-header">
+        <span class="stage-tag">ด่านสุดท้าย 5 / 5</span>
+        <h2 class="stage-title">คืนนี้อยากโดนเย็ดกี่น้ำดีคะ? 🤗</h2>
+      </div>
+
+      <div class="glowing-polaroid-container" id="s5-polaroid-box">
+        <div class="heart-glow-ring"></div>
+        <div class="polaroid polaroid-large">
+          <div class="polaroid-img-wrap">
+            <img id="img-s5" src="" alt="ภาพคู่สุดพิเศษ" />
+          </div>
+          <p class="polaroid-caption" id="cap-s5">Warmest Hug For You 🤍</p>
+        </div>
+      </div>
+
+      <div id="s5-special-note" class="special-note-card hidden">
+        <p id="s5-note-text"></p>
+      </div>
+
+      <div class="btn-group-row" id="s5-actions">
+        <button id="btn-s5-opt1" class="btn btn-primary">ไม่จำกัด 😊</button>
+        <button id="btn-s5-opt2" class="btn btn-secondary">ไม่บอกหรอก 🙈</button>
+      </div>
+
+      <button id="btn-unlock-secret" class="btn btn-secret btn-lg hidden">
+        🎁 เปิดกล่อง Secret Ending
+      </button>
+    </section>
+
+    <!-- ==================== SECRET ENDING: Memory Album ==================== -->
+    <section id="screen-secret" class="screen secret-theme">
+      <div class="secret-header">
+        <h2 class="secret-title">🎁 Secret Ending — เซอร์ไพรส์สุดท้าย</h2>
+        <p class="secret-subtitle">บันทึกความทรงจำของเราสองคน ✨</p>
+      </div>
+
+      <div class="scrapbook-grid" id="scrapbook-grid">
+        <!-- การ์ดรูป Polaroid Collage ถูกสร้างจาก config.js -->
+      </div>
+
+      <div class="ending-message-card">
+        <p class="handwriting-lg" id="ending-line-1">
+          "สุดท้ายแล้ววว เธอก็หนีความรักของเค้าไม่พ้น ❤️"
+        </p>
+        <p class="handwriting-md" id="ending-line-2">
+          "ขอบคุณที่วันนี้มาอยู่ด้วยกันนะ เค้ามีความสุขมาก ๆ เลย"
+        </p>
+
+        <button id="btn-hug-flower" class="btn btn-primary btn-lg flower-btn">
+          กอดรับดอกไม้จากเค้า 🤗💐
+        </button>
+
+        <div id="final-flower-surprise" class="final-flower-box hidden">
+          <div class="bouquet-icon">💐💖🌹</div>
+          <p id="final-flower-text"></p>
+        </div>
+      </div>
+
+      <div class="footer-controls">
+        <button id="btn-restart-game" class="btn btn-ghost">🔄 เล่นใหม่อีกครั้ง (Restart Game)</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
